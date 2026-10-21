@@ -1,0 +1,4 @@
+package-name: orchestrascale-airflow-platform
+name: OrchestraScale
+description: Local reference operator. This file is not published to the Airflow provider registry.
+versions: []

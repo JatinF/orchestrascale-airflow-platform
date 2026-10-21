@@ -1,0 +1,23 @@
+{
+  "title": "OrchestraScale local benchmark",
+  "description": "Panel names describe the local benchmark. This dashboard does not contain a production time series.",
+  "schemaVersion": 39,
+  "version": 1,
+  "panels": [
+    {
+      "title": "DAG runs",
+      "type": "stat",
+      "targets": [{ "expr": "orchestrascale_dag_runs_total" }]
+    },
+    {
+      "title": "Parse duration",
+      "type": "stat",
+      "targets": [{ "expr": "orchestrascale_dag_parse_duration_ms" }]
+    },
+    {
+      "title": "Dispatch latency P95",
+      "type": "stat",
+      "targets": [{ "expr": "orchestrascale_dispatch_latency_p95_ms" }]
+    }
+  ]
+}

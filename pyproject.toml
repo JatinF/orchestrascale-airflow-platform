@@ -1,0 +1,33 @@
+[project]
+name = "orchestrascale-airflow-platform"
+version = "0.1.0"
+description = "Production-oriented Apache Airflow, Spark-on-Kubernetes and AWS EKS reference platform with scheduler benchmarking, multi-tenant execution, Karpenter autoscaling, GitOps, observability and cost showback."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Jatinder Singh" }]
+dependencies = [
+  "apache-airflow==2.11.0",
+  "pyyaml",
+  "fastapi==0.128.1",
+  "httpx==0.27.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+orchestrascale = "orchestrascale.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["platform"]
+include = ["orchestrascale*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["platform", "."]

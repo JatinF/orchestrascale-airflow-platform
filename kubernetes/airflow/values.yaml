@@ -1,0 +1,30 @@
+# Unapplied values for the official Apache Airflow Helm chart.
+# Chart docs: https://airflow.apache.org/docs/helm-chart/stable/index.html
+# This file has not been installed. GitOps tools must disable Helm hooks.
+executor: KubernetesExecutor
+defaultAirflowTag: "2.11.0"
+createUserJob:
+  useHelmHooks: false
+  applyCustomEnv: false
+migrateDatabaseJob:
+  useHelmHooks: false
+  applyCustomEnv: false
+  jobAnnotations:
+    argocd.argoproj.io/hook: Sync
+postgresql:
+  enabled: true
+pgbouncer:
+  enabled: true
+statsd:
+  enabled: true
+redis:
+  enabled: false
+config:
+  core:
+    load_examples: "False"
+    parallelism: "32"
+    max_active_tasks_per_dag: "16"
+  scheduler:
+    parsing_processes: "2"
+    min_file_process_interval: "30"
+    scheduler_heartbeat_sec: "5"

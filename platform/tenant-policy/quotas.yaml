@@ -1,0 +1,12 @@
+# Synthetic tenants. Quotas are enforced by orchestrascale.policy, not by a live cluster.
+tenants:
+  team-a:
+    namespace: tenant-team-a
+    max_concurrent_runs: 4
+    cpu_quota: 8
+    memory_mb_quota: 16384
+  team-b:
+    namespace: tenant-team-b
+    max_concurrent_runs: 4
+    cpu_quota: 8
+    memory_mb_quota: 16384

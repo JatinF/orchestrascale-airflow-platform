@@ -1,0 +1,6 @@
+# Rule names match the local benchmark vocabulary. No production series is stored here.
+groups:
+  - name: orchestrascale.rules
+    rules:
+      - record: orchestrascale:dag_runs:total
+        expr: orchestrascale_dag_runs_total

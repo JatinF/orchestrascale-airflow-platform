@@ -1,0 +1,51 @@
+{
+  "deployment_decision": "NO-GO",
+  "dag_definitions": 100,
+  "scheduled_runs": 5000,
+  "tasks_defined": 10000,
+  "simultaneous_cap_per_tenant": 4,
+  "parse_duration_ms": 927.948,
+  "parse_errors": 0,
+  "parsed_dags": 100,
+  "import_errors": {},
+  "airflow_version": "2.11.0",
+  "batch_wall_clock_ms": 872.094,
+  "dispatch_latency_p95_ms": 871.4754,
+  "completed_runs": 5000,
+  "tasks_completed": 10000,
+  "task_completion_rate": 1.0,
+  "machine": "Windows 11 AMD64 cpu_count=8 python=3.12.10 airflow_upstream_os=windows_warning",
+  "cost": {
+    "evidence_class": "DERIVED",
+    "price": {
+      "evidence_class": "ASSUMPTION",
+      "as_of": "2026-10-21",
+      "cpu_usd_per_hour": 0.04,
+      "memory_gb_usd_per_hour": 0.005,
+      "note": "Assumption for showback math. Not an invoice."
+    },
+    "tenants": {
+      "team-a": {
+        "tenant": "team-a",
+        "runs": 2500,
+        "runtime_seconds": 2066.506392,
+        "requested_cpu_seconds": 2066.506392,
+        "usd": 0.02439626
+      },
+      "team-b": {
+        "tenant": "team-b",
+        "runs": 2500,
+        "runtime_seconds": 2066.523494,
+        "requested_cpu_seconds": 2066.523494,
+        "usd": 0.02439646
+      }
+    }
+  },
+  "gates": {
+    "airflow-scheduler-process": "not-run",
+    "kind-cluster": "not-run",
+    "spark-operator-submission": "not-run",
+    "karpenter-provisioning": "not-run",
+    "eks-cluster": "not-run"
+  }
+}

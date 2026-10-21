@@ -1,0 +1,23 @@
+# Unapplied Argo CD application. It has not been synced.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: orchestrascale-airflow
+  namespace: argocd
+  annotations:
+    orchestrascale.io/applied: "false"
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/JatinF/orchestrascale-airflow-platform
+    targetRevision: main
+    path: kubernetes/airflow
+    helm:
+      valueFiles:
+        - values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: airflow
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
