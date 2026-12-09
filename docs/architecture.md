@@ -6,16 +6,7 @@ OrchestraScale is a reference platform for scheduled data work. The code that ru
 
 ## What runs locally
 
-```mermaid
-flowchart TD
-  cli["onboard CLI"] --> dags["DAG files"]
-  dags --> bag["Airflow DagBag parse"]
-  bag --> ref["Reference scheduler"]
-  ref --> cap["Cap of 4 runs per tenant"]
-  cap --> ledger["Usage events"]
-  ledger --> cost["Showback by tenant"]
-  sparkjob["synthetic aggregate"] --> monitor["Lifecycle monitor"]
-```
+![OrchestraScale local path: onboarding CLI, synthetic DAG files, Airflow DagBag, reference scheduler, tenant cap, usage ledger and showback, plus the in-process Spark aggregate and lifecycle monitor.](diagrams/sketch-architecture.svg)
 
 | Piece | Where it lives | What this repository does with it |
 | --- | --- | --- |
@@ -33,20 +24,9 @@ flowchart TD
 
 ## Target cloud shape
 
-The target follows the official Apache Airflow Helm chart, `KubernetesExecutor`, the Spark Operator, and Karpenter `NodePool` `karpenter.sh/v1`. Local reading of the repository needs no AWS account. Applying it needs an account this repository does not use.
+![Cluster target: Argo CD and Helm values, the Airflow scheduler, metadata database and task pods, Spark Operator, and Karpenter nodes.](diagrams/sketch-cluster.svg)
 
-```mermaid
-flowchart TD
-  gitops["Argo CD Application"] --> helm["Airflow Helm values"]
-  helm --> sched["Scheduler"]
-  helm --> meta["PostgreSQL and PgBouncer"]
-  sched --> pods["KubernetesExecutor task pods"]
-  pods --> sparkop["Spark Operator"]
-  sparkop --> driver["Spark driver and executors"]
-  pool["Karpenter NodePool"] --> nodes["On-demand amd64 nodes"]
-  nodes --> pods
-  nodes --> driver
-```
+The target follows the official Apache Airflow Helm chart, `KubernetesExecutor`, the Spark Operator, and Karpenter `NodePool` `karpenter.sh/v1`. Local reading of the repository needs no AWS account. Applying it needs an account this repository does not use.
 
 | Manifest | Status |
 | --- | --- |

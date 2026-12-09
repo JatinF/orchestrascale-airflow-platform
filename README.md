@@ -24,17 +24,9 @@ The local path uses the Airflow 2.11 library, synthetic tenants `team-a` and `te
 
 Generated DAGs are parsed with Airflow's `DagBag`. The reference scheduler then admits runs under the tenant cap, records queue latency, and feeds the showback ledger. Spark's aggregate function and lifecycle monitor run in the same process. The cluster drawings are the install path for a later environment.
 
-```mermaid
-flowchart TD
-  author["Onboarding CLI and DAG templates"] --> files["Synthetic DAG files"]
-  files --> bag["Airflow DagBag"]
-  bag --> ref["Reference scheduler"]
-  ref --> policy["Tenant cap and quota"]
-  policy --> ledger["Requested CPU, memory, runtime"]
-  ledger --> showback["Showback by team"]
-  manifest["SparkApplication manifest"] --> life["Lifecycle monitor"]
-  helm["Helm, Karpenter, Argo CD sketches"] --> decision["NO-GO until a cluster is measured"]
-```
+![OrchestraScale local path: onboarding CLI, synthetic DAG files, Airflow DagBag, reference scheduler, tenant cap, usage ledger and showback, plus the in-process Spark aggregate and lifecycle monitor.](docs/diagrams/sketch-architecture.svg)
+
+![Cluster target: Argo CD and Helm values, the Airflow scheduler, metadata database and task pods, Spark Operator, and Karpenter nodes.](docs/diagrams/sketch-cluster.svg)
 
 | Layer | What the demo runs | Sketch left unapplied |
 | --- | --- | --- |
