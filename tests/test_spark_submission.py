@@ -4,7 +4,6 @@ import importlib.util
 from pathlib import Path
 
 import yaml
-
 from orchestrascale.spark import LifecycleMonitor, aggregate, validate_spark_application
 
 ROOT = Path(__file__).resolve().parents[1]

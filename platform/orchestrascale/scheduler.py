@@ -117,7 +117,7 @@ class ReferenceScheduler:
         }
 
     @classmethod
-    def restore(cls, payload: dict) -> "ReferenceScheduler":
+    def restore(cls, payload: dict) -> ReferenceScheduler:
         scheduler = cls(max_concurrent_per_tenant=int(payload["max_concurrent_per_tenant"]))
         scheduler.queue = list(payload["queue"])
         scheduler.completed = dict(payload["completed"])

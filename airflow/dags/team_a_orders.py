@@ -2,8 +2,9 @@
 
 from datetime import datetime
 
-from airflow import DAG
 from orchestrascale.operator import OrchestraScaleJobOperator
+
+from airflow import DAG
 
 with DAG(
     dag_id="team_a_orders",

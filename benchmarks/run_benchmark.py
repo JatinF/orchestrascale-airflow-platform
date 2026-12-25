@@ -19,10 +19,11 @@ if str(ROOT) not in sys.path:
 if str(ROOT / "platform") not in sys.path:
     sys.path.insert(0, str(ROOT / "platform"))
 
-from benchmarks.analyze_results import percentile, render_markdown
-from benchmarks.workload_generator import SIMULTANEOUS_CAP_PER_TENANT, build_scenario, write_dag_files
 from orchestrascale.cost import showback
 from orchestrascale.scheduler import DagRunJob, ReferenceScheduler
+
+from benchmarks.analyze_results import percentile, render_markdown
+from benchmarks.workload_generator import SIMULTANEOUS_CAP_PER_TENANT, build_scenario, write_dag_files
 
 
 def _prepare_airflow_home(directory: Path) -> None:

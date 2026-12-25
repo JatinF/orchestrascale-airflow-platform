@@ -1,8 +1,9 @@
 """Restart the reference scheduler without a second success."""
 
+from orchestrascale.scheduler import DagRunJob, ReferenceScheduler
+
 from benchmarks.run_benchmark import run
 from benchmarks.workload_generator import build_scenario
-from orchestrascale.scheduler import DagRunJob, ReferenceScheduler
 
 
 def test_restore_finishes_the_queue_once():

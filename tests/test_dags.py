@@ -5,10 +5,10 @@ from pathlib import Path
 
 import yaml
 from airflow.models.dagbag import DagBag
+from orchestrascale.operator import OrchestraScaleJobOperator
 
 from benchmarks.analyze_results import render_markdown
 from benchmarks.workload_generator import build_scenario, write_dag_files
-from orchestrascale.operator import OrchestraScaleJobOperator
 
 ROOT = Path(__file__).resolve().parents[1]
 

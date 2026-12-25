@@ -4,7 +4,6 @@ from pathlib import Path
 
 import yaml
 from fastapi.testclient import TestClient
-
 from orchestrascale.api import create_app
 from orchestrascale.cli import main
 from orchestrascale.policy import authorize
